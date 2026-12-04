@@ -1,242 +1,225 @@
 const IMG = {
   banner:
     'https://support.omnithemes.com/cdn/shop/files/Banner_800x400_1x_ba7ce296-5ce5-46f3-bd37-9a787744c9f1.png?v=1794992801&width=1500',
-  expert:
-    'https://support.omnithemes.com/cdn/shop/files/shopify-expert.png?v=1711595135&width=800',
   hero1:
     'https://cdn.shopify.com/s/files/1/0793/4866/2577/files/image4_134e47e5-fc9e-4b9a-8a82-e3dd7cd1aeb3.png',
   heroTree:
     'https://cdn.shopify.com/s/files/1/0793/4866/2577/files/maximize-hero-slideshow-section-tree.jpg',
   heroContent:
     'https://cdn.shopify.com/s/files/1/0793/4866/2577/files/maximize-hero-slideshow-content-settings.jpg',
-  heroPag:
-    'https://cdn.shopify.com/s/files/1/0793/4866/2577/files/maximize-hero-slideshow-pagination-settings.jpg',
-  hero2:
-    'https://cdn.shopify.com/s/files/1/0793/4866/2577/files/image1_910ddf05-0349-4791-ada3-5ea052afc32c.png',
-  hero3:
-    'https://cdn.shopify.com/s/files/1/0793/4866/2577/files/image4_bf724829-1566-49bb-b12c-58da52bb5f64.png',
 };
 
-const sections = [
-  { id: 'enhanced-slider', ar: 'صور متحركة (محسنة)', path: 'home.enhanced-slider', omni: 'Hero slideshow', file: 'EnhancedSlider.tsx' },
-  { id: 'grid-offers', ar: 'صور مربعة وفيديو', path: 'home.grid-offers', omni: 'Promotion Grid', file: 'GridOffers.tsx' },
-  { id: 'store-highlights', ar: 'مميزات متجرنا', path: 'home.store-highlights', omni: 'Text columns with icons', file: 'StoreHighlights.tsx' },
-  { id: 'best-sellers', ar: 'عروض المنتجات', path: 'home.best-sellers', omni: 'Featured collections', file: 'BestSellers.tsx' },
-  { id: 'banner-offers', ar: 'بانر عروض', path: 'home.banner-offers', omni: 'Segmented banner', file: 'BannerOffers.tsx' },
-  { id: 'promo-cards', ar: 'عروض بنرات مميزة', path: 'home.promo-cards', omni: 'Promotion spotlight', file: 'PromoCards.tsx' },
-  { id: 'product-tabs', ar: 'تابات المنتجات', path: 'home.product-tabs', omni: 'Tabs', file: 'ProductTabs.tsx' },
-  { id: 'banners-text', ar: 'بنرات مع نصوص', path: 'home.banners-text', omni: 'Media with text', file: 'BannersText.tsx' },
-  { id: 'collection-spotlight', ar: 'كارد تصنيف مميز', path: 'home.collection-spotlight', omni: 'Promotional collections', file: 'CollectionSpotlight.tsx' },
-  { id: 'square-images-2', ar: 'صور مربعة شكل 2', path: 'home.square-images-2', omni: 'Collection list', file: 'SquareImages2.tsx' },
-  { id: 'features-images', ar: 'مميزات وصور', path: 'home.features-images', omni: 'Text with image cards', file: 'FeaturesImages.tsx' },
-  { id: 'main-links', ar: 'روابط سريعة', path: 'home.main-links', omni: 'Quick links', file: 'MainLinks.tsx' },
-  { id: 'slider-products-with-header', ar: 'منتجات متحركة مع خلفية', path: 'home.slider-products-with-header', omni: 'Product showcase', file: 'SliderProductsWithHeader.tsx' },
-  { id: 'products-slider-free', ar: 'قسم منتجات (قابل للتحكم)', path: 'home.products-slider-free', omni: 'Featured collections', file: 'ProductsSliderFree.tsx' },
-  { id: 'brands', ar: 'الماركات التجارية', path: 'home.brands', omni: 'Logo list', file: 'Brands.tsx' },
-  { id: 'brands-alt', ar: 'ماركات بشكل مختلف', path: 'home.brands-alt', omni: 'Logo list', file: 'BrandsAlt.tsx' },
-  { id: 'image-text-carousel', ar: 'صورة مع نص (كاروسيل)', path: 'home.image-text-carousel', omni: 'Media with text', file: 'ImageTextCarousel.tsx' },
-  { id: 'image-comparison', ar: 'مقارنة صورتين', path: 'home.image-comparison', omni: 'Image comparison', file: 'ImageComparison.tsx' },
-  { id: 'brand-divider', ar: 'فاصل السكشنات', path: 'home.brand-divider', omni: 'Scrolling promotion', file: 'BrandDivider.tsx' },
-  { id: 'custom-testimonials', ar: 'آراء عملاء مخصصة', path: 'home.custom-testimonials', omni: 'Testimonials', file: 'CustomTestimonials.tsx' },
-  { id: 'unmissable-deals', ar: 'عروض لا تُفوّت', path: 'home.unmissable-deals', omni: 'Product showcase', file: 'UnmissableDeals.tsx' },
-  { id: 'categories', ar: 'التصنيفات', path: 'home.categories', omni: 'Collection list', file: 'Categories.tsx' },
-  { id: 'best-products', ar: 'الفئات الأفضل', path: 'home.best-products', omni: 'Collection list: Showcase', file: 'BestProducts.tsx' },
-  { id: 'blog_section', ar: 'المدونة', path: 'home.blog_section', omni: 'Blog Posts', file: 'BlogSection.tsx' },
-  { id: 'store-features-2', ar: 'مميزات المتجر شكل 2', path: 'home.store-features-2', omni: 'Text columns with icons', file: 'StoreFeatures2.tsx' },
-  { id: 'popular-search', ar: 'البحث الشائع', path: 'home.popular-search', omni: 'Quick links', file: 'PopularSearch.tsx' },
-  { id: 'reels-stories', ar: 'ريلز ستوريز', path: 'home.reels-stories', omni: 'Media Gallery', file: 'ReelsStories.tsx' },
-  { id: 'image-accordion', ar: 'أكورديون صور', path: 'home.image-accordion', omni: 'Flow Cards', file: 'ImageAccordion.tsx' },
-  { id: 'shop-the-look', ar: 'اشتري اللوك كامل', path: 'home.shop-the-look', omni: 'Highlighted product set', file: 'ShopTheLook.tsx' },
-  { id: 'video-section', ar: 'سكشن فيديو', path: 'home.video-section', omni: 'Video', file: 'VideoSection.tsx' },
-];
+let DATA = null;
 
-function sectionPage(s) {
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function settingsTable(items) {
+  if (!items?.length) return '<p class="muted">لا توجد حقول في هذه المجموعة.</p>';
+  return `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الإعداد</th>
+            <th>النوع</th>
+            <th>الافتراضي</th>
+            <th>الخيارات / النطاق</th>
+            <th>الوصف</th>
+            <th>المعرّف</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${items
+            .map((it) => {
+              const range =
+                it.min != null || it.max != null
+                  ? `${it.min ?? '—'} → ${it.max ?? '—'}`
+                  : it.options && it.options !== '—'
+                    ? it.options
+                    : '—';
+              return `<tr>
+                <td><strong>${esc(it.label)}</strong></td>
+                <td><span class="chip">${esc(it.type)}</span></td>
+                <td>${esc(it.default)}</td>
+                <td class="opts">${esc(range)}</td>
+                <td>${esc(it.description || '—')}</td>
+                <td><code>${esc(it.id)}</code></td>
+              </tr>`;
+            })
+            .join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function blocksHtml(blocks) {
+  return (blocks || [])
+    .map(
+      (b) => `
+      <h3>${esc(b.title)}</h3>
+      ${settingsTable(b.items)}
+    `,
+    )
+    .join('');
+}
+
+function homePage() {
+  const settingsCount = DATA.sections.reduce((a, s) => a + s.count, 0);
+  const fieldsCount = DATA.components.reduce((a, c) => a + c.count, 0);
   return `
     <div class="page-kicker">
-      <div class="crumb">ماكسميز / أقسام الصفحة الرئيسية / ${s.ar}</div>
-      <button class="ask-ai" type="button">Ask AI</button>
+      <div class="crumb">ماكسميز / البدء</div>
+      <span class="ask-ai">مبني من twilight.json</span>
     </div>
-    <h1>${s.ar}</h1>
-    <div class="meta-row">
-      <span class="chip">مقابل Omni: ${s.omni}</span>
-      <span class="chip"><code>${s.path}</code></span>
-      <span class="chip">${s.file}</span>
+    <h1>دليل إعدادات ثيم ماكسميز</h1>
+    <p class="lead">كل الإعدادات المخصّصة والسكاشن مستخرجة مباشرة من <code>twilight.json</code> — بنفس شكل دليل Maximize.</p>
+    <img class="hero-banner" src="${IMG.banner}" alt="" />
+
+    <div class="stat-grid">
+      <div class="stat"><strong>${settingsCount}</strong><span>إعداد ثيم</span></div>
+      <div class="stat"><strong>${DATA.components.length}</strong><span>سكشن هوم</span></div>
+      <div class="stat"><strong>${fieldsCount}</strong><span>حقل داخل السكاشن</span></div>
+      <div class="stat"><strong>${DATA.sections.length}</strong><span>مجموعة إعدادات</span></div>
     </div>
-    <img class="hero-banner" src="${IMG.hero1}" alt="معاينة مؤقتة" />
 
-    <h2>1. ما هو هذا السكشن؟</h2>
-    <p>سكشن <strong>${s.ar}</strong> من ثيم ماكسميز على سلة. يقابل في دوكس Omni قسم <em>${s.omni}</em>، ومربوط بالمكوّن <code>app/components/home/${s.file}</code>.</p>
+    <div class="tip">💡 المصدر: ملف twilight.json الحالي في المشروع. أي تغيير في الإعدادات يظهر هنا بعد إعادة التوليد.</div>
 
-    <h2>2. مكوّنات السكشن</h2>
-    <table>
-      <thead><tr><th>العنصر</th><th>الاسم</th><th>الوصف</th></tr></thead>
-      <tbody>
-        <tr><td>Section</td><td>${s.ar}</td><td>يُضاف من محرر الصفحة الرئيسية في سلة</td></tr>
-        <tr><td>Path</td><td><code>${s.path}</code></td><td>المعرّف داخل twilight.json</td></tr>
-      </tbody>
-    </table>
+    <h2>مجموعات إعدادات الثيم</h2>
+    <div class="quick-grid">
+      ${DATA.sections
+        .map(
+          (s) => `<a class="quick" href="#settings-${s.id}">
+            <strong>${esc(s.ar)}</strong>
+            <span>${s.count} إعداد</span>
+          </a>`,
+        )
+        .join('')}
+    </div>
 
-    <h2>3. المكان والإعداد</h2>
-    <ol>
-      <li>لوحة سلة → التصميم → الثيم → تخصيص</li>
-      <li>الصفحة الرئيسية → إضافة سكشن</li>
-      <li>ابحث عن <strong>${s.ar}</strong> أو <code>${s.path}</code></li>
-      <li>اضبط الحقول ثم احفظ</li>
-    </ol>
-    <img src="${IMG.heroTree}" alt="شجرة السكشن في المحرر" />
+    <h2>سكاشن الصفحة الرئيسية</h2>
+    <div class="quick-grid">
+      ${DATA.components
+        .map(
+          (c) => `<a class="quick" href="#home-${c.id}">
+            <strong>${esc(c.ar)}</strong>
+            <span><code>${esc(c.path)}</code> · ${c.count} حقل</span>
+          </a>`,
+        )
+        .join('')}
+    </div>
 
-    <h2>4. أبرز المميزات</h2>
-    <ul>
-      <li>إعدادات كاملة من محرر سلة</li>
-      <li>متوافق مع RTL العربي</li>
-      <li>نفس أسلوب توثيق Omni: خطوات + صور + حالات استخدام</li>
-    </ul>
-
-    <h2>5. حالات استخدام شائعة</h2>
-    <h3>🤔 كيف أضبط السكشن بسرعة؟</h3>
+    <h2>كيف تستخدم الدليل؟</h2>
     <div class="steps">
-      <div class="step"><div class="step-num">1</div><div>افتح السكشن في محرر الصفحة الرئيسية</div></div>
-      <div class="step"><div class="step-num">2</div><div>عبّئ العنوان والصور والروابط / مصدر المنتجات</div></div>
-      <div class="step"><div class="step-num">3</div><div>راجع المعاينة على الموبايل وسطح المكتب</div></div>
-      <div class="step"><div class="step-num">4</div><div>احفظ وانشر عند الجاهزية</div></div>
+      <div class="step"><div class="step-num">1</div><div>اختر مجموعة من السايدبار (إعدادات الثيم أو سكشن هوم)</div></div>
+      <div class="step"><div class="step-num">2</div><div>راجع جدول الحقول: النوع، الافتراضي، الخيارات، والوصف</div></div>
+      <div class="step"><div class="step-num">3</div><div>طبّق نفس القيم من محرر سلة → تخصيص الثيم</div></div>
     </div>
-    <img src="${IMG.heroContent}" alt="إعدادات المحتوى" />
-    <img src="${IMG.heroPag}" alt="إعدادات إضافية" style="margin-top:1rem" />
-
-    <h2>6. سجل التغييرات</h2>
-    <table>
-      <thead><tr><th>الإصدار</th><th>ملاحظات</th></tr></thead>
-      <tbody><tr><td>Maxi React</td><td>موثّق من الكود الفعلي — الصور مؤقتة من Omni</td></tr></tbody>
-    </table>
-
-    <h2>7. الدعم</h2>
-    <p>راجع المكوّن في المستودع أو تواصل مع فريق الثيم.</p>
-    <div class="footer-note">الصور الحالية مؤقتة من دوكس Omni Maximize — سيتم استبدالها بسكرينات ماكسي لاحقاً.</div>
+    <div class="footer-note">توليد: ${esc(DATA.generatedAt)}</div>
   `;
 }
 
-const pages = {
-  home: `
+function settingsPage(section) {
+  return `
     <div class="page-kicker">
-      <div class="crumb">ماكسميز / البدء</div>
-      <button class="ask-ai" type="button">Ask AI</button>
+      <div class="crumb">ماكسميز / إعدادات الثيم / ${esc(section.ar)}</div>
+      <span class="ask-ai">${section.count} إعداد</span>
     </div>
-    <h1>دليل مستخدم ثيم ماكسميز</h1>
-    <p class="lead">دليل عربي بنفس شكل وتنظيم Maximize Theme User Guide — لمنصة سلة.</p>
-    <img class="hero-banner" src="${IMG.banner}" alt="بانر الدليل" />
-
-    <h2>اختيار الستايل</h2>
-    <p>ماكسميز يوفّر عشرات السكاشن الجاهزة لبناء الصفحة الرئيسية. كل السكاشن تشترك في نفس منطق الإعداد داخل محرر الثيم.</p>
-    <div class="tip">💡 ما تراه في الديمو مبني على ميزات الثيم نفسه — بدون تطبيقات طرف ثالث إلا أدوات سلة.</div>
-
-    <div class="cards">
-      <div class="card"><img src="${IMG.hero1}" alt=""><div class="body"><h3>سلايدر رئيسي</h3><p>صور متحركة محسنة</p></div></div>
-      <div class="card"><img src="${IMG.hero2}" alt=""><div class="body"><h3>تابات منتجات</h3><p>أقسام متعددة في سكشن واحد</p></div></div>
-      <div class="card"><img src="${IMG.hero3}" alt=""><div class="body"><h3>هيدر متعدد الأنماط</h3><p>Maxi / Olivelle / Stretch / Hyper</p></div></div>
-      <div class="card"><img src="${IMG.expert}" alt=""><div class="body"><h3>جاهز للتخصيص</h3><p>محرر سلة + دليل كامل</p></div></div>
+    <h1>${esc(section.ar)}</h1>
+    <div class="meta-row">
+      <span class="chip">${esc(section.en)}</span>
+      <span class="chip"><code>mx_settings_section = ${esc(section.id)}</code></span>
     </div>
-
-    <div class="note">🏢 مناسب للكتالوج الكبير: تابات، فلاتر، بحث شائع، وسكاشن منتجات مرنة.</div>
-
-    <h2>جديد على ماكسميز؟ ابدأ من هنا</h2>
-    <div class="steps">
-      <div class="step"><div class="step-num">1</div><div><strong>اختر هيكل الصفحة</strong><br>تصفّح السكاشن من السايدبار واختر ما يناسب علامتك.</div></div>
-      <div class="step"><div class="step-num">2</div><div><strong>جرّب الثيم</strong><br>من لوحة سلة → التصميم → خصّص كمسودة.</div></div>
-      <div class="step"><div class="step-num">3</div><div><strong>خصّص بهذا الدليل</strong><br>كل سكشن له صفحة بنفس قالب Omni (تعريف → إعداد → حالات استخدام).</div></div>
-      <div class="step"><div class="step-num">4</div><div><strong>انشر</strong><br>عندما يصبح المتجر جاهزاً، انشر الثيم على المتجر الحي.</div></div>
-    </div>
-    <div class="tip">💡 قبل تغييرات كبيرة، احتفظ بلقطة من إعدادات الصفحة الرئيسية.</div>
-
-    <h2>روابط سريعة</h2>
-    <div class="quick-grid">
-      <a class="quick" href="#enhanced-slider"><strong>السلايدر الرئيسي</strong><span>مقابل Hero slideshow</span></a>
-      <a class="quick" href="#product-tabs"><strong>تابات المنتجات</strong><span>تنظيم العروض والأحدث</span></a>
-      <a class="quick" href="#header"><strong>الهيدر</strong><span>4 أنماط + شريط أخبار</span></a>
-      <a class="quick" href="#pdp"><strong>صفحة المنتج</strong><span>PDP وسكاشن جانبية</span></a>
-    </div>
-
-    <h2>أسئلة شائعة</h2>
-    <div class="faq">
-      <details open>
-        <summary>هل لازم أنشر الثيم عشان أجرب؟</summary>
-        <p>لا — خصّص كمسودة/معاينة ثم انشر عند الجاهزية.</p>
-      </details>
-      <details>
-        <summary>عدّلت وما ظهر على المتجر الحي؟</summary>
-        <p>تأكد أنك تعدّل الثيم المنشور فعلياً وأنك حفظت التغييرات.</p>
-      </details>
-      <details>
-        <summary>فين ألاقي سكشن معيّن؟</summary>
-        <p>من السايدبار على اليمين، أو من خانة البحث أعلى الصفحة.</p>
-      </details>
-    </div>
-    <div class="footer-note">معاينة شكل الدليل — المحتوى مربوط بسكاشن ماكسي الفعلية. الصور مؤقتة من Omni.</div>
-  `,
-
-  header: `
-    <div class="page-kicker"><div class="crumb">ماكسميز / الهيدر</div><button class="ask-ai" type="button">Ask AI</button></div>
-    <h1>الهيدر</h1>
-    <img class="hero-banner" src="${IMG.hero3}" alt="هيدر" />
-    <h2>1. ما هو الهيدر؟</h2>
-    <p>أعلى المتجر: الشعار، القائمة، البحث، السلة، الحساب، وشريط الأخبار.</p>
-    <h2>2. الأنماط المتاحة</h2>
-    <table>
-      <thead><tr><th>النمط</th><th>الملف</th></tr></thead>
-      <tbody>
-        <tr><td>Maxi</td><td>Header.tsx</td></tr>
-        <tr><td>Olivelle</td><td>HeaderOlivelle.tsx</td></tr>
-        <tr><td>Stretch</td><td>HeaderStretch.tsx</td></tr>
-        <tr><td>Hyper</td><td>HeaderHyper.tsx</td></tr>
-      </tbody>
-    </table>
-    <h2>3. المكان والإعداد</h2>
+    <p class="lead">كل الحقول الظاهرة عند اختيار «${esc(section.ar)}» من قائمة قسم الإعدادات في twilight.</p>
+    <img class="hero-banner" src="${IMG.heroContent}" alt="" />
+    <h2>1. ما هي هذه المجموعة؟</h2>
+    <p>مجموعة إعدادات ثيم ماكسميز الخاصة بـ <strong>${esc(section.ar)}</strong> كما هي معرّفة في <code>twilight.json</code>.</p>
+    <h2>2. المكان والإعداد</h2>
     <ol>
-      <li>التخصيص → إعدادات الهيدر</li>
-      <li>اختر النمط</li>
-      <li>اضبط الشعار / القائمة / شريط الأخبار</li>
+      <li>لوحة سلة → التصميم → تخصيص الثيم</li>
+      <li>إعدادات الثيم → قائمة <strong>قسم الإعدادات</strong></li>
+      <li>اختر <strong>${esc(section.ar)}</strong></li>
+      <li>عدّل الحقول أدناه ثم احفظ</li>
+    </ol>
+    <img src="${IMG.heroTree}" alt="" />
+    <h2>3. كل الإعدادات (${section.count})</h2>
+    ${blocksHtml(section.blocks)}
+    <div class="footer-note">المعرّفات مطابقة لحقول twilight.json حرفياً.</div>
+  `;
+}
+
+function componentPage(c) {
+  return `
+    <div class="page-kicker">
+      <div class="crumb">ماكسميز / أقسام الصفحة الرئيسية / ${esc(c.ar)}</div>
+      <span class="ask-ai">${c.count} حقل</span>
+    </div>
+    <h1>${esc(c.ar)}</h1>
+    <div class="meta-row">
+      <span class="chip">${esc(c.en)}</span>
+      <span class="chip"><code>${esc(c.path)}</code></span>
+      ${c.icon ? `<span class="chip">${esc(c.icon)}</span>` : ''}
+    </div>
+    ${c.image ? `<img class="hero-banner" src="${esc(c.image)}" alt="" />` : `<img class="hero-banner" src="${IMG.hero1}" alt="" />`}
+    <h2>1. ما هو هذا السكشن؟</h2>
+    <p>سكشن الصفحة الرئيسية <strong>${esc(c.ar)}</strong> — المسار <code>${esc(c.path)}</code> في twilight.json مع ${c.count} حقل إعداد.</p>
+    <h2>2. المكان والإعداد</h2>
+    <ol>
+      <li>تخصيص الثيم → الصفحة الرئيسية</li>
+      <li>إضافة سكشن → ابحث عن <strong>${esc(c.ar)}</strong></li>
+      <li>اضبط الحقول من الجدول أدناه</li>
       <li>حفظ</li>
     </ol>
-    <img src="${IMG.heroContent}" alt="إعدادات" />
-  `,
-
-  pdp: `
-    <div class="page-kicker"><div class="crumb">ماكسميز / صفحة المنتج</div><button class="ask-ai" type="button">Ask AI</button></div>
-    <h1>صفحة المنتج (PDP)</h1>
-    <img class="hero-banner" src="${IMG.hero2}" alt="PDP" />
-    <p>الجذر: <code>ProductPage.tsx</code> — القطع في <code>app/components/product/pdp/*</code></p>
-    <table>
-      <thead><tr><th>القطعة</th><th>الملف</th></tr></thead>
-      <tbody>
-        <tr><td>المعرض</td><td>ProductGallery.tsx</td></tr>
-        <tr><td>الإضافة للسلة</td><td>AddToCartForm.tsx</td></tr>
-        <tr><td>التفاصيل الجانبية</td><td>PdpDetailsAside.tsx</td></tr>
-        <tr><td>محدد المقاس</td><td>PdpSizeFinder.tsx</td></tr>
-        <tr><td>تجربة افتراضية</td><td>PdpTryOn.tsx</td></tr>
-        <tr><td>شريط لاصق</td><td>PdpStickyAtc.tsx</td></tr>
-      </tbody>
-    </table>
-  `,
-};
-
-for (const s of sections) pages[s.id] = sectionPage(s);
+    <h2>3. كل حقول السكشن (${c.count})</h2>
+    ${blocksHtml(c.blocks)}
+    <div class="footer-note">الحقول مستخرجة من مكوّن <code>${esc(c.path)}</code> في twilight.json.</div>
+  `;
+}
 
 function renderSidebar() {
-  const sectionLinks = sections
-    .map((s) => `<a class="nav-link" data-page="${s.id}" href="#${s.id}">${s.ar}</a>`)
-    .join('');
   return `
     <div class="sidebar-title">دليل ماكسميز</div>
     <a class="nav-link" data-page="home" href="#home">البدء 👋</a>
+
     <details class="nav-group" open>
-      <summary>أقسام الصفحة الرئيسية</summary>
-      ${sectionLinks}
+      <summary>إعدادات الثيم (${DATA.sections.reduce((a, s) => a + s.count, 0)})</summary>
+      ${DATA.sections
+        .map(
+          (s) =>
+            `<a class="nav-link" data-page="settings-${s.id}" href="#settings-${s.id}">${esc(s.ar)} <small>${s.count}</small></a>`,
+        )
+        .join('')}
     </details>
+
     <details class="nav-group" open>
-      <summary>الهيدر والصفحات</summary>
-      <a class="nav-link" data-page="header" href="#header">الهيدر</a>
-      <a class="nav-link" data-page="pdp" href="#pdp">صفحة المنتج</a>
+      <summary>أقسام الصفحة الرئيسية (${DATA.components.length})</summary>
+      ${DATA.components
+        .map(
+          (c) =>
+            `<a class="nav-link" data-page="home-${c.id}" href="#home-${c.id}">${esc(c.ar)} <small>${c.count}</small></a>`,
+        )
+        .join('')}
     </details>
   `;
+}
+
+function resolvePage(hash) {
+  const id = (hash || '#home').replace(/^#/, '') || 'home';
+  if (id === 'home') return { id, html: homePage() };
+  if (id.startsWith('settings-')) {
+    const sec = DATA.sections.find((s) => `settings-${s.id}` === id);
+    if (sec) return { id, html: settingsPage(sec) };
+  }
+  if (id.startsWith('home-')) {
+    const comp = DATA.components.find((c) => `home-${c.id}` === id);
+    if (comp) return { id, html: componentPage(comp) };
+  }
+  return { id: 'home', html: homePage() };
 }
 
 function setActive(page) {
@@ -245,32 +228,29 @@ function setActive(page) {
   });
 }
 
-function navigate(page) {
-  const view = document.getElementById('view');
-  view.innerHTML = pages[page] || pages.home;
-  setActive(pages[page] ? page : 'home');
+function navigate(hash) {
+  const { id, html } = resolvePage(hash);
+  document.getElementById('view').innerHTML = html;
+  setActive(id);
   window.scrollTo({ top: 0, behavior: 'smooth' });
   document.body.classList.remove('sidebar-open');
 }
 
-function boot() {
+async function boot() {
+  const res = await fetch('./data.json');
+  DATA = await res.json();
   document.getElementById('sidebar').innerHTML = renderSidebar();
-  const page = (location.hash || '#home').slice(1) || 'home';
-  navigate(page);
+  navigate(location.hash || '#home');
 
   document.getElementById('sidebar').addEventListener('click', (e) => {
     const link = e.target.closest('[data-page]');
     if (!link) return;
     e.preventDefault();
-    const id = link.dataset.page;
-    history.pushState(null, '', `#${id}`);
-    navigate(id);
+    history.pushState(null, '', `#${link.dataset.page}`);
+    navigate(`#${link.dataset.page}`);
   });
 
-  window.addEventListener('hashchange', () => {
-    navigate((location.hash || '#home').slice(1) || 'home');
-  });
-
+  window.addEventListener('hashchange', () => navigate(location.hash || '#home'));
   document.getElementById('menuToggle')?.addEventListener('click', () => {
     document.body.classList.toggle('sidebar-open');
   });
@@ -279,10 +259,12 @@ function boot() {
   search?.addEventListener('input', () => {
     const q = search.value.trim();
     document.querySelectorAll('.nav-link[data-page]').forEach((el) => {
-      const show = !q || el.textContent.includes(q) || el.dataset.page.includes(q);
+      const show = !q || el.textContent.includes(q);
       el.style.display = show ? '' : 'none';
     });
   });
 }
 
-boot();
+boot().catch((err) => {
+  document.getElementById('view').innerHTML = `<p class="warn">تعذّر تحميل data.json: ${esc(err.message)}</p>`;
+});
