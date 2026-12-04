@@ -69,6 +69,41 @@ function blocksHtml(blocks) {
     .join('');
 }
 
+function contactBlock() {
+  return `
+    <div class="contact-grid">
+      <div class="contact-card price">
+        <span class="label">سعر الثيم</span>
+        <span class="value">
+          <span class="now">500 ر.س</span>
+          <span class="was">950 ر.س</span>
+        </span>
+      </div>
+      <div class="contact-card">
+        <span class="label">البريد الإلكتروني</span>
+        <a class="value" href="mailto:smartcodecrew@gmail.com">smartcodecrew@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <span class="label">الجوال / واتساب</span>
+        <a class="value" href="tel:+201145830803" dir="ltr">+20 114 583 0803</a>
+      </div>
+    </div>`;
+}
+
+function footerCta() {
+  return `
+    <div class="site-footer-cta">
+      <div>
+        <strong>جاهز تبدأ مع ماكسميز؟</strong>
+        <p>السعر الحالي 500 ر.س بدل 950 ر.س — تواصل معنا الآن</p>
+      </div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <a class="btn btn-primary" href="mailto:smartcodecrew@gmail.com">راسلنا بالإيميل</a>
+        <a class="btn btn-ghost" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.18)" href="tel:+201145830803" dir="ltr">+201145830803</a>
+      </div>
+    </div>`;
+}
+
 function homePage() {
   const settingsCount = DATA.sections.reduce((a, s) => a + s.count, 0);
   const fieldsCount = DATA.components.reduce((a, c) => a + c.count, 0);
@@ -79,6 +114,7 @@ function homePage() {
     </div>
     <h1>دليل إعدادات ثيم ماكسميز</h1>
     <p class="lead">كل الإعدادات المخصّصة والسكاشن مستخرجة مباشرة من <code>twilight.json</code> — بنفس شكل دليل Maximize.</p>
+    ${contactBlock()}
     <img class="hero-banner" src="${IMG.banner}" alt="" />
 
     <div class="stat-grid">
@@ -120,7 +156,8 @@ function homePage() {
       <div class="step"><div class="step-num">2</div><div>راجع جدول الحقول: النوع، الافتراضي، الخيارات، والوصف</div></div>
       <div class="step"><div class="step-num">3</div><div>طبّق نفس القيم من محرر سلة → تخصيص الثيم</div></div>
     </div>
-    <div class="footer-note">توليد: ${esc(DATA.generatedAt)}</div>
+    ${footerCta()}
+    <div class="footer-note">توليد: ${esc(DATA.generatedAt)} · Smart Code Crew</div>
   `;
 }
 
@@ -149,6 +186,7 @@ function settingsPage(section) {
     <img src="${IMG.heroTree}" alt="" />
     <h2>3. كل الإعدادات (${section.count})</h2>
     ${blocksHtml(section.blocks)}
+    ${footerCta()}
     <div class="footer-note">المعرّفات مطابقة لحقول twilight.json حرفياً.</div>
   `;
 }
@@ -177,6 +215,7 @@ function componentPage(c) {
     </ol>
     <h2>3. كل حقول السكشن (${c.count})</h2>
     ${blocksHtml(c.blocks)}
+    ${footerCta()}
     <div class="footer-note">الحقول مستخرجة من مكوّن <code>${esc(c.path)}</code> في twilight.json.</div>
   `;
 }
